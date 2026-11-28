@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101923">
 <title>NORTHSTAR COMMAND · School Operations</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NORTHSTAR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23132635'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='800' fill='%238bd5e7'%3ENS%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23132635'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='800' fill='%238bd5e7'%3ENS%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22NORTHSTAR%20COMMAND%22%2C%22short_name%22%3A%22NORTHSTAR%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b121a%22%2C%22theme_color%22%3A%22%23101923%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520100%2520100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2722%27%2520fill%3D%27%2523132635%27%2F%3E%253Ctext%2520x%3D%2750%27%2520y%3D%2763%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-size%3D%2744%27%2520font-weight%3D%27800%27%2520fill%3D%27%25238bd5e7%27%3ENS%3C%2Ftext%3E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 <style>
 :root{
  --bg:#0b121a;--panel:#111d28;--panel2:#172532;--panel3:#1d3040;--line:#2a3c4b;
@@ -261,6 +267,13 @@ document.getElementById('modalback').addEventListener('click',e=>{if(e.target.id
 document.getElementById('saveModal').onclick=()=>{if(modalSave)modalSave(formData())};
 function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('dateNow').textContent=d.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'});}
 tick();setInterval(tick,1000);render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
