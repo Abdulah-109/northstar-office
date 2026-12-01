@@ -48,11 +48,20 @@ button{cursor:pointer}
 .nav .ico{width:18px;text-align:center;color:var(--accent);font-size:15px}
 .sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:13px 9px;color:var(--muted);font-size:11px}
 .main{min-width:0}
-.topbar{height:61px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:var(--surface);position:sticky;top:0;z-index:5}
-.crumb{color:var(--muted);font-size:12px;letter-spacing:.7px}
-.topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px}
-.live{display:flex;gap:7px;align-items:center;color:var(--green)}
+.topbar{min-height:61px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;background:var(--surface);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.crumb{color:var(--muted);font-size:12px;letter-spacing:.7px;white-space:nowrap}
+.topsearchwrap{position:relative;flex:1;min-width:190px;max-width:340px}
+.topsearch{padding:7px 11px;font-size:12px;background:var(--input)}
+.searchpop{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);z-index:25;max-height:360px;overflow:auto;display:none}
+.searchpop.show{display:block}
+.searchhit{padding:9px 12px;border-bottom:1px solid var(--line);font-size:11px;cursor:pointer}
+.searchhit:last-child{border-bottom:0}
+.searchhit:hover{background:var(--hover)}
+.topright{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+.live{display:flex;gap:6px;align-items:center;color:var(--green)}
 .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 9px var(--green)}
+.timerpill{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 9px;color:var(--text);font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.timerpill.running{border-color:var(--accent);color:var(--accent)}
 .content{padding:25px;max-width:1450px;margin:auto}
 .pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
 .eyebrow{color:var(--accent);font-size:10px;letter-spacing:2px;font-weight:700}
@@ -89,7 +98,7 @@ h1{font-size:25px;margin:5px 0 4px;letter-spacing:.3px}
 .slotmeta{font-size:11px;color:var(--muted);margin-top:3px}
 .slotactions{display:flex;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}
 .section{padding:17px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:10px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:10px;flex-wrap:wrap}
 .sectionhead h2{font-size:13px;letter-spacing:.8px;margin:0}
 .sectionhead small{color:var(--muted);font-size:10px}
 .rowitem{display:flex;justify-content:space-between;gap:12px;padding:11px 8px;border-top:1px solid var(--line);align-items:center;border-radius:6px}
@@ -108,9 +117,11 @@ td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:11px;color:va
 tr:hover td{background:var(--hover)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);font-size:10px}
 .empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px;align-items:center}
 input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px;width:100%;outline:none}
 input[type="color"]{padding:4px;height:40px;cursor:pointer}
+input[type="checkbox"]{width:auto;transform:scale(1.15);cursor:pointer}
+.checkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--input);border:1px solid var(--line);border-radius:6px;margin-bottom:12px;font-size:12px;cursor:pointer}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 textarea{min-height:84px;resize:vertical}
 .field{display:grid;gap:5px;margin-bottom:12px}
@@ -194,11 +205,12 @@ footer{padding:20px 0;color:var(--muted);font-size:10px;text-align:center}
  .app:not(.dock-mode) .sidebar{position:fixed;z-index:15;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:.2s;box-shadow:var(--shadow)}
  .app:not(.dock-mode) .sidebar.open{transform:translateX(0)}
  .app:not(.dock-mode) .mobilemenu{display:inline-flex}
- .topbar{padding:0 14px}
+ .topbar{padding:8px 12px}
  .content{padding:18px 13px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .two,.three,.profilebar{grid-template-columns:1fr}
  .pagehead{flex-direction:column}
+ .topsearchwrap{order:4;max-width:100%;flex-basis:100%}
 }
 @media(max-width:430px){.stats{gap:8px}.stat{padding:12px}.stat .num{font-size:23px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.topright .clocklabel{display:none}}
 </style>
@@ -233,12 +245,25 @@ footer{padding:20px 0;color:var(--muted);font-size:10px;text-align:center}
    <button type="button" data-action="openGoodnotes" title="GoodNotes öffnen"><span class="ico">✎</span>GoodNotes</button>
   </nav>
  </div>
- <div class="sidefoot">SYSTEMVERSION 1.6.0<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">SYSTEMVERSION 1.7.0<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px"><button class="btn ghost mobilemenu" id="menuBtn">☰</button><div class="crumb" id="crumb">COMMAND CENTER / LEITSTELLE</div></div>
-  <div class="topright"><span class="badge" id="topProfileBadge">PROFIL 1</span><span class="live"><i class="dot"></i> SYSTEM AKTIV</span><span class="clocklabel" id="dateNow"></span><strong id="clock" style="color:var(--text);font-size:12px"></strong></div>
+  <div style="display:flex;align-items:center;gap:10px">
+   <button class="btn ghost mobilemenu" id="menuBtn">☰</button>
+   <div class="crumb" id="crumb">COMMAND CENTER / LEITSTELLE</div>
+  </div>
+  <div class="topsearchwrap">
+   <input type="search" class="topsearch" id="globalSearch" placeholder="Schnellsuche (Fächer, Stunden, Aufgaben, Prüfungen)…">
+   <div class="searchpop" id="globalSearchPop"></div>
+  </div>
+  <div class="topright">
+   <button type="button" class="timerpill" id="timerBtn" title="Fokus-Timer starten / verwalten">⏱ <span id="timerDisplay">25:00</span></button>
+   <span class="badge" id="topProfileBadge">PROFIL 1</span>
+   <span class="live"><i class="dot"></i> SYSTEM AKTIV</span>
+   <span class="clocklabel" id="dateNow"></span>
+   <strong id="clock" style="color:var(--text);font-size:12px"></strong>
+  </div>
  </header>
  <div class="content" id="content"></div>
 </main>
@@ -285,7 +310,7 @@ function makeProfileData(label,withSchoolSubjects){
    {id:'NS-FACH-2026-005',name:'Deutsch',teacher:'',room:'',schedule:'',notes:'',active:true},
    {id:'NS-FACH-2026-006',name:'Religion',teacher:'',room:'',schedule:'',notes:'',active:true}
   ]:[],
-  timetable:[],lessons:[],tasks:[],learning:[],exams:[],activity:[],prefs:structuredClone(defaultPrefs)
+  timetable:[],lessons:[],tasks:[],learning:[],exams:[],activity:[],focusMinutes:0,prefs:structuredClone(defaultPrefs)
  };
 }
 function makeStore(){
@@ -295,6 +320,32 @@ function makeStore(){
 let store=loadStore();
 let db=currentProfileData();
 let page=db.prefs?.startPage||'dashboard',modalSave=null,currentPdfPayload=null;
+let weekFilter='auto'; // 'auto' | 'ALL' | 'A' | 'B'
+
+/* FOKUS-TIMER STATE */
+let timerState={
+ durationMin:25,
+ remainingSec:25*60,
+ running:false,
+ subjectId:'',
+ intervalId:null
+};
+
+function getCalendarWeek(d=new Date()){
+ const date=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+ const dayNum=date.getUTCDay()||7;
+ date.setUTCDate(date.getUTCDate()+4-dayNum);
+ const yearStart=new Date(Date.UTC(date.getUTCFullYear(),0,1));
+ return Math.ceil((((date-yearStart)/86400000)+1)/7);
+}
+function currentWeekAB(){return getCalendarWeek()%2===1?'A':'B'}
+function activeWeekAB(){return weekFilter==='A'||weekFilter==='B'?weekFilter:currentWeekAB()}
+function slotMatchesWeek(slot){
+ const w=slot.week||'ALL';
+ if(w==='ALL')return true;
+ if(weekFilter==='ALL')return true;
+ return w===activeWeekAB();
+}
 
 function normalizeProfile(raw,fallbackLabel,withSchool){
  const d=makeProfileData(fallbackLabel,withSchool);
@@ -307,6 +358,7 @@ function normalizeProfile(raw,fallbackLabel,withSchool){
  if(Array.isArray(raw.learning))d.learning=raw.learning;
  if(Array.isArray(raw.exams))d.exams=raw.exams;
  if(Array.isArray(raw.activity))d.activity=raw.activity;
+ d.focusMinutes=Number(raw.focusMinutes)||0;
  d.prefs=Object.assign(structuredClone(defaultPrefs),raw.prefs||{});
  return d;
 }
@@ -436,6 +488,162 @@ function applyLayout(){
  document.getElementById('topProfileBadge').textContent=pName.toUpperCase();
  document.getElementById('sideProfileFoot').textContent=pName.toUpperCase();
  document.getElementById('sideProfileSub').textContent=store.activeProfile==='p2'?'COMMAND · PROFIL 2':'COMMAND · SCHOOL OPS';
+ updateTimerUI();
+}
+
+/* FOKUS-TIMER LOGIK */
+function formatSec(sec){
+ const s=Math.max(0,sec|0);
+ const m=Math.floor(s/60),r=s%60;
+ return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+}
+function updateTimerUI(){
+ const disp=document.getElementById('timerDisplay');
+ const btnEl=document.getElementById('timerBtn');
+ if(disp)disp.textContent=formatSec(timerState.remainingSec);
+ if(btnEl)btnEl.classList.toggle('running',timerState.running);
+}
+function startTimerInterval(){
+ if(timerState.intervalId)clearInterval(timerState.intervalId);
+ timerState.running=true;
+ updateTimerUI();
+ timerState.intervalId=setInterval(()=>{
+  if(!timerState.running)return;
+  timerState.remainingSec--;
+  updateTimerUI();
+  if(timerState.remainingSec<=0){
+   completeTimerSession();
+  }
+ },1000);
+}
+function pauseTimer(){
+ timerState.running=false;
+ if(timerState.intervalId){clearInterval(timerState.intervalId);timerState.intervalId=null;}
+ updateTimerUI();
+}
+function completeTimerSession(){
+ pauseTimer();
+ const mins=Math.max(1,timerState.durationMin||25);
+ db.focusMinutes=(Number(db.focusMinutes)||0)+mins;
+ const subLabel=timerState.subjectId?subjectName(timerState.subjectId):'Allgemein';
+ log('Fokus-Einheit abgeschlossen',`${mins} Min. · ${subLabel}`);
+ persist();
+ timerState.remainingSec=mins*60;
+ updateTimerUI();
+ alert(`Fokus-Einheit (${mins} Min. · ${subLabel}) abgeschlossen und protokolliert.`);
+ if(page==='dashboard'||page==='reports')render();
+}
+function openTimerModal(){
+ openModal(
+  'FOKUS- & LERN-TIMER',
+  `<div class="notice">Gesammelte Fokuszeit in diesem Profil: <strong>${Number(db.focusMinutes)||0} Minuten</strong> · KW ${getCalendarWeek()} (${currentWeekAB()}-Woche)</div>
+   <form><div class="formgrid">
+    ${field('Dauer (Minuten)','minutes','25','number',String(timerState.durationMin||25))}
+    ${selectField('Fach / Bereich (optional)','subjectId',subjectSelect(timerState.subjectId))}
+   </div></form>
+   <div style="text-align:center;padding:12px 0">
+    <div style="font-size:36px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)" id="modalTimerClock">${formatSec(timerState.remainingSec)}</div>
+    <div class="actions" style="justify-content:center;margin-top:12px">
+     <button type="button" class="btn primary" id="tmStartBtn">${timerState.running?'Fortsetzen':'Starten'}</button>
+     <button type="button" class="btn" id="tmPauseBtn">Pause</button>
+     <button type="button" class="btn ghost" id="tmResetBtn">Zurücksetzen</button>
+     <button type="button" class="btn" id="tmFinishBtn">Jetzt verbuchen</button>
+    </div>
+   </div>`,
+  d=>{
+   const mins=Math.max(1,Math.min(180,Number(d.minutes)||25));
+   timerState.durationMin=mins;
+   timerState.subjectId=d.subjectId||'';
+   if(!timerState.running)timerState.remainingSec=mins*60;
+   updateTimerUI();
+   closeModal();
+  },
+  '',
+  'Übernehmen & Schließen'
+ );
+ const syncModalClock=()=>{
+  const el=document.getElementById('modalTimerClock');
+  if(el)el.textContent=formatSec(timerState.remainingSec);
+ };
+ const clockSync=setInterval(syncModalClock,500);
+ const origClose=closeModal;
+ closeModal=()=>{clearInterval(clockSync);origClose();};
+ document.getElementById('tmStartBtn').onclick=()=>{
+  const f=formData();
+  const mins=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));
+  if(!timerState.running&&timerState.remainingSec===timerState.durationMin*60&&mins!==timerState.durationMin){
+   timerState.remainingSec=mins*60;
+  }
+  timerState.durationMin=mins;
+  timerState.subjectId=f.subjectId||'';
+  startTimerInterval();
+  syncModalClock();
+ };
+ document.getElementById('tmPauseBtn').onclick=()=>{pauseTimer();syncModalClock();};
+ document.getElementById('tmResetBtn').onclick=()=>{
+  pauseTimer();
+  const f=formData();
+  const mins=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));
+  timerState.durationMin=mins;
+  timerState.remainingSec=mins*60;
+  updateTimerUI();
+  syncModalClock();
+ };
+ document.getElementById('tmFinishBtn').onclick=()=>{
+  const f=formData();
+  timerState.durationMin=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));
+  timerState.subjectId=f.subjectId||'';
+  completeTimerSession();
+  syncModalClock();
+ };
+}
+
+/* GLOBALE SCHNELLSUCHE */
+function runGlobalSearch(q){
+ const pop=document.getElementById('globalSearchPop');
+ const term=(q||'').trim().toLowerCase();
+ if(!term){pop.classList.remove('show');pop.innerHTML='';return;}
+ const hits=[];
+ db.subjects.forEach(s=>{
+  if((s.name+' '+s.id+' '+(s.teacher||'')+' '+(s.room||'')).toLowerCase().includes(term)){
+   hits.push({tag:'FACHAKTE',title:s.name,sub:s.id+(s.room?' · Raum '+s.room:''),fn:()=>viewSubject(s.id)});
+  }
+ });
+ db.lessons.forEach(l=>{
+  if((subjectName(l.subject)+' '+(l.topic||'')+' '+(l.content||'')+' '+(l.homework||'')).toLowerCase().includes(term)){
+   hits.push({tag:'UNTERRICHT',title:l.topic||'Unterrichtseintrag',sub:`${subjectName(l.subject)} · ${l.date}`,fn:()=>viewLesson(l.id)});
+  }
+ });
+ db.tasks.forEach(t=>{
+  if((t.title+' '+subjectName(t.subject)+' '+(t.note||'')).toLowerCase().includes(term)){
+   hits.push({tag:'AUFGABE',title:t.title,sub:`${subjectName(t.subject)} · ${t.status}`,fn:()=>editTask(t.id)});
+  }
+ });
+ db.learning.forEach(lr=>{
+  if((lr.topic+' '+subjectName(lr.subject)+' '+(lr.unclear||'')).toLowerCase().includes(term)){
+   hits.push({tag:'LERNLABOR',title:lr.topic,sub:`${subjectName(lr.subject)} · ${lr.status}`,fn:()=>editLearning(lr.id)});
+  }
+ });
+ db.exams.forEach(ex=>{
+  if((ex.title+' '+subjectName(ex.subject)+' '+(ex.note||'')).toLowerCase().includes(term)){
+   hits.push({tag:'PRÜFUNG',title:ex.title,sub:`${subjectName(ex.subject)} · ${ex.date||'offen'}`,fn:()=>editExam(ex.id)});
+  }
+ });
+ if(!hits.length){
+  pop.innerHTML=`<div class="empty" style="padding:14px">Keine Treffer für „${esc(q)}“.</div>`;
+  pop.classList.add('show');
+  return;
+ }
+ pop.innerHTML=hits.slice(0,12).map((h,idx)=>`<div class="searchhit" data-hit="${idx}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(h.title)}</strong><span class="badge">${esc(h.tag)}</span></div><div class="itemmeta">${esc(h.sub)}</div></div>`).join('');
+ pop.classList.add('show');
+ pop.querySelectorAll('[data-hit]').forEach(el=>{
+  el.onclick=()=>{
+   const item=hits[Number(el.dataset.hit)];
+   pop.classList.remove('show');
+   document.getElementById('globalSearch').value='';
+   if(item&&item.fn)item.fn();
+  };
+ });
 }
 
 function render(){
@@ -454,23 +662,25 @@ function dashboardPage(){
  const todayLessons=db.lessons.filter(x=>x.date===today());
  const shownLessons=todayLessons.length?todayLessons:db.lessons.slice(0,5);
  const wd=todayWeekday();
- const todayPlan=sortSlots(db.timetable.filter(x=>x.day===wd));
+ const kw=getCalendarWeek(),curAB=currentWeekAB();
+ const todayPlan=sortSlots(db.timetable.filter(x=>x.day===wd&&slotMatchesWeek(x)));
  const who=[db.label,db.prefs.userName,db.prefs.schoolClass].filter(Boolean).join(' · ');
- return head('NORTHSTAR COMMAND · OPERATIONS','Leitstelle',who?`${who} · Direkter Zugriff auf Stundenplan, Akten und Vorgänge.`:'Zentrale Übersicht & Direktzugriff auf Stundenplan, Unterricht, Aufgaben und Prüfungen.',btn('＋ Unterrichtseintrag','newLesson',true)+btn('＋ Stunde planen','newSlot'))+
- `<div class="grid stats">${stat('Aktive Fachakten',db.subjects.filter(x=>x.active).length,'Klicken zum Öffnen →','subjects')}${stat('Offene Aufgaben',open,'Klicken zum Öffnen →','tasks')}${stat('Lernvorgänge',unclear,'Klicken zum Öffnen →','learning')}${stat('Anstehende Prüfungen',exams,'Klicken zum Öffnen →','exams')}</div>
+ return head('NORTHSTAR COMMAND · OPERATIONS','Leitstelle',who?`${who} · KW ${kw} (${curAB}-Woche)`:`Zentrale Übersicht · KW ${kw} (${curAB}-Woche)`,btn('＋ Unterrichtseintrag','newLesson',true)+btn('＋ Stunde planen','newSlot'))+
+ `<div class="grid stats">${stat('Aktive Fachakten',db.subjects.filter(x=>x.active).length,'Klicken zum Öffnen →','subjects')}${stat('Offene Aufgaben',open,'Klicken zum Öffnen →','tasks')}${stat('Lernvorgänge',unclear,'Klicken zum Öffnen →','learning')}${stat('Fokuszeit (Min.)',Number(db.focusMinutes)||0,`${exams} anstehende Prüfungen →`,'exams')}</div>
  <div class="grid two">
   <section class="card section">
    <div class="sectionhead">
-    <h2>STUNDENPLAN HEUTE (${wd.toUpperCase()})</h2>
+    <h2>STUNDENPLAN HEUTE (${wd.toUpperCase()} · ${activeWeekAB()}-WOCHE)</h2>
     <div class="actions">${smBtn('Ganzer Stundenplan →','goTimetable','','ghost')}</div>
    </div>
    ${todayPlan.length?todayPlan.map(slot=>{
      const s=subjectObj(slot.subject);
+     const wkBadge=slot.week&&slot.week!=='ALL'?` · ${esc(slot.week)}-Woche`:'';
      return `<div class="rowitem click" data-action="viewSubject" data-id="${esc(slot.subject)}">
-      <div><div class="itemtitle">${slot.period?esc(slot.period)+'. Std · ':''}${esc(subjectName(slot.subject))}</div><div class="itemmeta">${esc(slot.time||'Zeit offen')} ${slot.room||s?.room?'· Raum '+esc(slot.room||s.room):''} ${slot.note?'· '+esc(slot.note):''}</div></div>
+      <div><div class="itemtitle">${slot.period?esc(slot.period)+'. Std · ':''}${esc(subjectName(slot.subject))}${wkBadge}</div><div class="itemmeta">${esc(slot.time||'Zeit offen')} ${slot.room||s?.room?'· Raum '+esc(slot.room||s.room):''} ${slot.note?'· '+esc(slot.note):''}</div></div>
       <div class="actions">${smBtn('Fachakte öffnen','viewSubject',slot.subject)}</div>
      </div>`;
-   }).join(''):empty(`Für ${wd} sind noch keine Stunden eingetragen.`)}
+   }).join(''):empty(`Für ${wd} (${activeWeekAB()}-Woche) sind keine Stunden eingetragen.`)}
   </section>
   <section class="card section">
    <div class="sectionhead">
@@ -499,16 +709,21 @@ function dashboardPage(){
     <button type="button" class="btn" data-goto="learning">⌕ Lernlabor</button>
     <button type="button" class="btn" data-goto="reports">▥ Berichte / PDF</button>
    </div>
-   <div class="notice" style="margin-top:14px">Aktives Profil: <strong>${esc(db.label)}</strong>. In den Einstellungen kannst du zwischen Profil 1 und Profil 2 wechseln.</div>
+   <div class="notice" style="margin-top:14px">Aktives Profil: <strong>${esc(db.label)}</strong> · Aktuelle Woche: <strong>KW ${kw} (${curAB}-Woche)</strong>.</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · PRIVATE SCHOOL OPERATIONS · VERSION 1.6.0</footer>`;
+ </div><footer>NORTHSTAR COMMAND · PRIVATE SCHOOL OPERATIONS · VERSION 1.7.0</footer>`;
 }
 
 function timetablePage(){
  const wd=todayWeekday();
- return head('WOCHENPLANUNG · REGISTER 00','Stundenplan','Trage deine Stunden ein und klicke auf ein Fach, um direkt die komplette Fachakte zu öffnen.',btn('＋ Stunde hinzufügen','newSlot',true)+btn('⇩ Stundenplan (PDF)','timetablePdf'))+
+ const kw=getCalendarWeek(),curAB=currentWeekAB();
+ const wBtn=(mode,label)=>`<button type="button" class="btn sm ${weekFilter===mode?'primary':'ghost'}" data-weekfilter="${mode}">${label}</button>`;
+ return head('WOCHENPLANUNG · REGISTER 00','Stundenplan',`Aktuell: KW ${kw} (${curAB}-Woche) · Wähle A/B-Woche oder Alle zum Bearbeiten.`,
+  wBtn('auto',`Aktuell (${curAB})`) + wBtn('A','A-Woche') + wBtn('B','B-Woche') + wBtn('ALL','Alle') +
+  btn('＋ Stunde hinzufügen','newSlot',true) + btn('⇩ Stundenplan (PDF)','timetablePdf')
+ )+
  `<div class="daysgrid">${DAYS.map(day=>{
-   const slots=sortSlots(db.timetable.filter(x=>x.day===day));
+   const slots=sortSlots(db.timetable.filter(x=>x.day===day&&slotMatchesWeek(x)));
    return `<section class="daycard ${day===wd?'today':''}">
     <div class="dayhead">
      <h3>${day.toUpperCase()} ${day===wd?'· HEUTE':''}</h3>
@@ -517,10 +732,14 @@ function timetablePage(){
     ${slots.length?slots.map(slot=>{
       const s=subjectObj(slot.subject);
       const room=slot.room||s?.room||'';
+      const wk=(slot.week||'ALL');
       return `<div class="slot" data-action="viewSubject" data-id="${esc(slot.subject)}">
        <div class="slottop">
         <span class="slottime">${slot.period?esc(slot.period)+'. Std':''}${slot.period&&slot.time?' · ':''}${esc(slot.time||'Zeit —')}</span>
-        ${room?`<span class="badge">${esc(room)}</span>`:''}
+        <div class="actions">
+         ${wk!=='ALL'?`<span class="badge amber">${esc(wk)}-WOCHE</span>`:''}
+         ${room?`<span class="badge">${esc(room)}</span>`:''}
+        </div>
        </div>
        <div class="slotname">${esc(subjectName(slot.subject))}</div>
        ${s?.teacher?`<div class="slotmeta">Lehrkraft: ${esc(s.teacher)}</div>`:''}
@@ -556,7 +775,7 @@ function examsPage(){return head('TERMINKALENDER · REGISTER 05','Prüfungsüber
  `<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>PRÜFUNG</th><th>FACH</th><th>DATUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody>${db.exams.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td><strong>${esc(x.title)}</strong><div class="itemmeta">${esc(x.note||'')}</div></td><td>${esc(subjectName(x.subject))}</td><td>${esc(x.date)}</td><td>${badge(x.status)}</td><td><div class="actions">${smBtn('Bearbeiten','editExam',x.id)}${smBtn('Löschen','deleteExam',x.id,'danger')}</div></td></tr>`).join('')||`<tr><td colspan="6">${empty('Keine Prüfungen eingetragen.')}</td></tr>`}</tbody></table></div></div>`}
 
 function reportsPage(){return head('AUSWERTUNG · REGISTER 06','Berichte & Auswertung','Zusammenfassung deiner dokumentierten Aktivitäten im aktiven Profil.',btn('⇩ Als PDF öffnen / laden','reportPdf',true)+btn('⇩ Bericht (TXT)','reportExport'))+
- `<div class="grid stats">${stat('Unterrichtseinträge',db.lessons.length,'Gesamt dokumentiert','lessons')}${stat('Aufgaben erledigt',db.tasks.filter(x=>x.status==='Erledigt').length,'Abgeschlossene Aufgaben','tasks')}${stat('Lernziele beherrscht',db.learning.filter(x=>x.status==='Beherrscht').length,'Als sicher markiert','learning')}${stat('Prüfungen erfasst',db.exams.length,'Gesamt eingetragen','exams')}</div>
+ `<div class="grid stats">${stat('Unterrichtseinträge',db.lessons.length,'Gesamt dokumentiert','lessons')}${stat('Aufgaben erledigt',db.tasks.filter(x=>x.status==='Erledigt').length,'Abgeschlossene Aufgaben','tasks')}${stat('Fokuszeit (Min.)',Number(db.focusMinutes)||0,'Gesammelte Lernzeit','learning')}${stat('Prüfungen erfasst',db.exams.length,'Gesamt eingetragen','exams')}</div>
  <section class="card section"><div class="sectionhead"><h2>AKTIVITÄTSPROTOKOLL</h2><small>LOKALE SYSTEMHISTORIE</small></div>${db.activity.map(x=>`<div class="rowitem"><div><div class="itemtitle">${esc(x.action)}</div><div class="itemmeta">${esc(x.detail)}</div></div><span class="itemmeta">${new Date(x.date).toLocaleString('de-DE')}</span></div>`).join('')||empty('Noch keine Aktivitäten.')}</section>`}
 
 function archivePage(){return head('ARCHIVIERUNG · REGISTER 07','Archiv','Abgeschlossene Aufgaben einsehen, bearbeiten oder löschen.')+
@@ -632,7 +851,7 @@ function settingsPage(){
  </div>
  <div class="grid two" style="margin-top:13px">
   <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>1.6.0 · BETA</strong></div><div class="kv"><span>Aktiver Stil</span><strong>${esc(THEMES[p.theme]?.label||'Eigene Farben')}</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div><div class="kv"><span>Stundenplan-Einträge</span><strong>${db.timetable.length}</strong></div></section>
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>1.7.0 · BETA</strong></div><div class="kv"><span>Aktiver Stil</span><strong>${esc(THEMES[p.theme]?.label||'Eigene Farben')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
  </div>
  <section class="card section" style="margin-top:13px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div><button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button></section>`;
 }
@@ -652,22 +871,34 @@ function field(label,name,placeholder='',type='text',value=''){return `<div clas
 function selectField(label,name,options){return `<div class="field"><label>${label}</label><select name="${name}">${options}</select></div>`}
 function textareaField(label,name,placeholder='',value=''){return `<div class="field full"><label>${label}</label><textarea name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`}
 function optList(items,sel){return items.map(v=>`<option ${v===sel?'selected':''}>${v}</option>`).join('')}
-function formData(){const f=document.getElementById('modalBody').querySelector('form');return f?Object.fromEntries(new FormData(f)):{}}
+function formData(){
+ const f=document.getElementById('modalBody').querySelector('form');
+ if(!f)return {};
+ const obj=Object.fromEntries(new FormData(f));
+ f.querySelectorAll('input[type="checkbox"]').forEach(cb=>{obj[cb.name]=cb.checked;});
+ return obj;
+}
 
 /* STUNDENPLAN */
+function weekSelect(sel='ALL'){
+ const opts=[['ALL','Alle Wochen (A & B)'],['A','Nur A-Woche'],['B','Nur B-Woche']];
+ return opts.map(([val,lbl])=>`<option value="${val}" ${val===sel?'selected':''}>${lbl}</option>`).join('');
+}
 function newSlot(defaultDay='Montag'){
+ const defaultWk=weekFilter==='A'||weekFilter==='B'?weekFilter:'ALL';
  openModal('STUNDENPLAN · NEUE STUNDE',`<form><div class="formgrid">
   ${selectField('Wochentag *','day',optList(DAYS,defaultDay))}
   ${selectField('Fach *','subject',subjectSelect())}
   ${field('Stunde (Nr.)','period','z. B. 1','number','1')}
   ${field('Uhrzeit','time','z. B. 08:00 - 08:45')}
+  ${selectField('Wochenrhythmus','week',weekSelect(defaultWk))}
   ${field('Raum (optional)','room','Überschreibt Standardraum')}
-  ${field('Notiz (optional)','note','z. B. A-Woche / Labor')}
+  ${field('Notiz (optional)','note','z. B. Labor / Gruppe')}
  </div></form>`,d=>{
   if(!d.subject)return alert('Bitte ein Fach auswählen.');
   const id=nextId('NS-STD',db.timetable);
-  db.timetable.push({id,day:d.day,subject:d.subject,period:d.period||'',time:d.time||'',room:d.room||'',note:d.note||''});
-  log('Stundenplan ergänzt',`${d.day} · ${subjectName(d.subject)}`);
+  db.timetable.push({id,day:d.day,subject:d.subject,period:d.period||'',time:d.time||'',week:d.week||'ALL',room:d.room||'',note:d.note||''});
+  log('Stundenplan ergänzt',`${d.day} · ${subjectName(d.subject)} (${d.week||'ALL'})`);
   persist();closeModal();render();
  });
 }
@@ -678,6 +909,7 @@ function editSlot(id){
   ${selectField('Fach *','subject',subjectSelect(x.subject))}
   ${field('Stunde (Nr.)','period','', 'number',x.period||'')}
   ${field('Uhrzeit','time','', 'text',x.time||'')}
+  ${selectField('Wochenrhythmus','week',weekSelect(x.week||'ALL'))}
   ${field('Raum (optional)','room','', 'text',x.room||'')}
   ${field('Notiz (optional)','note','', 'text',x.note||'')}
  </div></form>`,d=>{
@@ -718,7 +950,7 @@ function viewSubject(id){
    <div class="kv"><span>Fachbezeichnung</span><strong>${esc(s.name)}</strong></div>
    <div class="kv"><span>Lehrkraft / Kontakt</span>${esc(s.teacher||'Nicht eingetragen')}</div>
    <div class="kv"><span>Standard-Raum</span>${esc(s.room||'Nicht eingetragen')}</div>
-   <div class="kv"><span>Stundenplan-Zeiten</span>${slots.length?slots.map(sl=>`${esc(sl.day)} (${sl.period?sl.period+'. Std ':''}${esc(sl.time||'')})`).join(', '):esc(s.schedule||'Keine Stunden eingetragen')}</div>
+   <div class="kv"><span>Stundenplan-Zeiten</span>${slots.length?slots.map(sl=>`${esc(sl.day)} (${sl.period?sl.period+'. Std ':''}${esc(sl.time||'')}${sl.week&&sl.week!=='ALL'?' · '+sl.week:''})`).join(', '):esc(s.schedule||'Keine Stunden eingetragen')}</div>
    ${s.notes?`<div class="detailbox">${esc(s.notes)}</div>`:''}
    <div class="dossiersec">
     <h4><span>Unterrichtsprotokolle (${lessons.length})</span><button type="button" class="btn sm" id="addLessonForSub">＋ Protokoll</button></h4>
@@ -753,14 +985,35 @@ function viewSubject(id){
  document.querySelectorAll('[data-subexam]').forEach(el=>el.onclick=()=>{closeModal();editExam(el.dataset.subexam)});
 }
 
-/* UNTERRICHTSPROTOKOLL */
-function newLesson(preSub=''){openModal('UNTERRICHTSPROTOKOLL · NEUER VORGANG',`<form><div class="notice">Der Unterrichtseintrag erhält eine automatische Vorgangsnummer und wird mit der gewählten Fachakte verknüpft.</div><div class="formgrid">${selectField('Fach *','subject',subjectSelect(preSub))}${field('Datum','date','', 'date',today())}${field('Uhrzeit','time','', 'time')}${field('Thema / Unterrichtsinhalt','topic','Thema der Stunde')}${textareaField('Was haben wir gemacht?','content','Inhalte und Ablauf der Stunde')}${textareaField('Was kommt als Nächstes?','next','Ausblick')}${textareaField('Hausaufgaben','homework','Aufgabe und Seite / Nummer')}</div></form>`,d=>{if(!d.subject)return alert('Bitte ein Fach auswählen.');const id=nextId('NS-UNT',db.lessons);db.lessons.unshift({id,...d});log('Unterricht dokumentiert',`${id} · ${subjectName(d.subject)}`);closeModal();render()})}
+/* UNTERRICHTSPROTOKOLL + HAUSAUFGABEN-ÜBERNAHME */
+function createTaskFromHomework(subjectId,homeworkText,topicText){
+ const hw=(homeworkText||'').trim();
+ if(!hw)return;
+ const tid=nextId('NS-AFG',db.tasks);
+ const title=hw.length>80?hw.slice(0,77)+'…':hw;
+ const note=topicText?`Aus Unterricht: ${topicText}`:'Aus Unterrichtsprotokoll übernommen';
+ db.tasks.unshift({id:tid,title,subject:subjectId||'',due:'',priority:'Normal',status:'Offen',note});
+ log('Hausaufgabe als Aufgabe angelegt',`${tid} · ${title}`);
+}
+
+function newLesson(preSub=''){
+ openModal('UNTERRICHTSPROTOKOLL · NEUER VORGANG',`<form><div class="notice">Der Unterrichtseintrag erhält eine automatische Vorgangsnummer und wird mit der gewählten Fachakte verknüpft.</div><div class="formgrid">${selectField('Fach *','subject',subjectSelect(preSub))}${field('Datum','date','', 'date',today())}${field('Uhrzeit','time','', 'time')}${field('Thema / Unterrichtsinhalt','topic','Thema der Stunde')}${textareaField('Was haben wir gemacht?','content','Inhalte und Ablauf der Stunde')}${textareaField('Was kommt als Nächstes?','next','Ausblick')}${textareaField('Hausaufgaben','homework','Aufgabe und Seite / Nummer')}<label class="checkrow full"><input type="checkbox" name="createTask" checked><span>Hausaufgabe automatisch als offene Aufgabe anlegen</span></label></div></form>`,d=>{
+  if(!d.subject)return alert('Bitte ein Fach auswählen.');
+  const id=nextId('NS-UNT',db.lessons);
+  db.lessons.unshift({id,subject:d.subject,date:d.date,time:d.time,topic:d.topic,content:d.content,next:d.next,homework:d.homework});
+  log('Unterricht dokumentiert',`${id} · ${subjectName(d.subject)}`);
+  if(d.createTask&&d.homework?.trim())createTaskFromHomework(d.subject,d.homework,d.topic);
+  persist();closeModal();render();
+ });
+}
 function editLesson(id){
  const x=db.lessons.find(i=>i.id===id);if(!x)return;
- openModal('UNTERRICHTSPROTOKOLL BEARBEITEN · '+x.id,`<form><div class="formgrid">${selectField('Fach *','subject',subjectSelect(x.subject))}${field('Datum','date','', 'date',x.date||today())}${field('Uhrzeit','time','', 'time',x.time||'')}${field('Thema / Unterrichtsinhalt','topic','', 'text',x.topic||'')}${textareaField('Was haben wir gemacht?','content','',x.content||'')}${textareaField('Was kommt als Nächstes?','next','',x.next||'')}${textareaField('Hausaufgaben','homework','',x.homework||'')}</div></form>`,d=>{
+ openModal('UNTERRICHTSPROTOKOLL BEARBEITEN · '+x.id,`<form><div class="formgrid">${selectField('Fach *','subject',subjectSelect(x.subject))}${field('Datum','date','', 'date',x.date||today())}${field('Uhrzeit','time','', 'time',x.time||'')}${field('Thema / Unterrichtsinhalt','topic','', 'text',x.topic||'')}${textareaField('Was haben wir gemacht?','content','',x.content||'')}${textareaField('Was kommt als Nächstes?','next','',x.next||'')}${textareaField('Hausaufgaben','homework','',x.homework||'')}<label class="checkrow full"><input type="checkbox" name="createTask"><span>Hausaufgabe als neue offene Aufgabe übernehmen</span></label></div></form>`,d=>{
   if(!d.subject)return alert('Bitte ein Fach auswählen.');
-  Object.assign(x,d);
-  log('Unterricht bearbeitet',`${x.id} · ${subjectName(x.subject)}`);persist();closeModal();render();
+  x.subject=d.subject;x.date=d.date;x.time=d.time;x.topic=d.topic;x.content=d.content;x.next=d.next;x.homework=d.homework;
+  log('Unterricht bearbeitet',`${x.id} · ${subjectName(x.subject)}`);
+  if(d.createTask&&d.homework?.trim())createTaskFromHomework(d.subject,d.homework,d.topic);
+  persist();closeModal();render();
  },'','Änderungen speichern');
 }
 function viewLesson(id){
@@ -886,7 +1139,7 @@ function exportTimetablePdf(){
   '--------------------------------------------------------------------------',
   ...DAYS.flatMap(d=>{
    const sl=sortSlots(db.timetable.filter(x=>x.day===d));
-   return ['',d.toUpperCase(),...(sl.length?sl.map(x=>`  ${x.period?x.period+'. Std ':''}${x.time||''} | ${subjectName(x.subject)} ${x.room?'(Raum '+x.room+')':''}`):['  Keine Stunden'])];
+   return ['',d.toUpperCase(),...(sl.length?sl.map(x=>`  ${x.period?x.period+'. Std ':''}${x.time||''} | ${subjectName(x.subject)} ${x.week&&x.week!=='ALL'?'['+x.week+']':''} ${x.room?'(Raum '+x.room+')':''}`):['  Keine Stunden'])];
   })
  ];
  openPdfPreview(
@@ -894,7 +1147,7 @@ function exportTimetablePdf(){
   `<div class="pdf-head"><div><small>NORTHSTAR COMMAND · WOCHENPLAN</small><h1>Stundenplan</h1></div><small>${esc(profileMetaLine())}</small></div>
    ${DAYS.map(d=>{
     const sl=sortSlots(db.timetable.filter(x=>x.day===d));
-    return `<div class="pdf-block"><h2>${esc(d)}</h2>${sl.length?sl.map(x=>`<div class="pdf-row"><strong>${x.period?esc(x.period)+'. Std ':''}${esc(x.time||'')}</strong> · ${esc(subjectName(x.subject))} ${x.room?'(Raum '+esc(x.room)+')':''} ${x.note?'— '+esc(x.note):''}</div>`).join(''):'<div class="pdf-row">Keine Stunden eingetragen.</div>'}</div>`;
+    return `<div class="pdf-block"><h2>${esc(d)}</h2>${sl.length?sl.map(x=>`<div class="pdf-row"><strong>${x.period?esc(x.period)+'. Std ':''}${esc(x.time||'')}</strong> · ${esc(subjectName(x.subject))} ${x.week&&x.week!=='ALL'?'['+esc(x.week)+'-Woche]':''} ${x.room?'(Raum '+esc(x.room)+')':''} ${x.note?'— '+esc(x.note):''}</div>`).join(''):'<div class="pdf-row">Keine Stunden eingetragen.</div>'}</div>`;
    }).join('')}`,
   lines
  );
@@ -975,7 +1228,7 @@ function exportReportPdf(){
   `NORTHSTAR COMMAND - GESAMTBERICHT (${today()})`,
   profileMetaLine(),
   '--------------------------------------------------------------------------',
-  `Fachakten: ${db.subjects.length} | Unterricht: ${db.lessons.length} | Aufgaben: ${db.tasks.length} | Lernlabor: ${db.learning.length} | Pruefungen: ${db.exams.length}`,
+  `Fachakten: ${db.subjects.length} | Unterricht: ${db.lessons.length} | Aufgaben: ${db.tasks.length} | Lernlabor: ${db.learning.length} | Pruefungen: ${db.exams.length} | Fokuszeit: ${Number(db.focusMinutes)||0} Min.`,
   '',
   'UNTERRICHTSPROTOKOLL:',
   ...(db.lessons.length?db.lessons.flatMap(x=>wrapLines(`- ${x.id} | ${x.date} | ${subjectName(x.subject)}: ${x.topic||'-'}`)):['Keine Eintraege']),
@@ -993,7 +1246,7 @@ function exportReportPdf(){
   `NORTHSTAR_Bericht_${today()}.pdf`,
   `<div class="pdf-head"><div><small>NORTHSTAR COMMAND · AUSWERTUNG & BERICHT</small><h1>Schulbericht · ${esc(today())}</h1></div><small>${esc(profileMetaLine())}</small></div>
    <div class="pdf-block"><h2>Kennzahlen</h2>
-    <div class="pdf-row">Fachakten: <strong>${db.subjects.length}</strong> · Unterrichtsstunden: <strong>${db.lessons.length}</strong> · Aufgaben: <strong>${db.tasks.length}</strong> · Lernvorgänge: <strong>${db.learning.length}</strong> · Prüfungen: <strong>${db.exams.length}</strong></div>
+    <div class="pdf-row">Fachakten: <strong>${db.subjects.length}</strong> · Unterrichtsstunden: <strong>${db.lessons.length}</strong> · Aufgaben: <strong>${db.tasks.length}</strong> · Lernvorgänge: <strong>${db.learning.length}</strong> · Prüfungen: <strong>${db.exams.length}</strong> · Fokuszeit: <strong>${Number(db.focusMinutes)||0} Min.</strong></div>
    </div>
    <div class="pdf-block"><h2>Unterrichtsprotokoll</h2>${db.lessons.length?db.lessons.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.date)} · ${esc(subjectName(x.subject))} · ${esc(x.topic||'—')}</div>`).join(''):'<div class="pdf-row">Keine Einträge.</div>'}</div>
    <div class="pdf-block"><h2>Aufgaben</h2>${db.tasks.length?db.tasks.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.title)} · ${esc(subjectName(x.subject))} · ${esc(x.status)} (${esc(x.due||'ohne Frist')})</div>`).join(''):'<div class="pdf-row">Keine Aufgaben.</div>'}</div>
@@ -1007,6 +1260,9 @@ function wire(){
  document.querySelectorAll('[data-page]').forEach(b=>{b.onclick=()=>{page=b.dataset.page;render()}});
  document.querySelectorAll('[data-goto]').forEach(el=>{el.onclick=()=>{page=el.dataset.goto;render()}});
  document.querySelectorAll('#content [data-action]').forEach(b=>{b.onclick=e=>{e.stopPropagation();action(b.dataset.action,b.dataset.id)}});
+ document.querySelectorAll('[data-weekfilter]').forEach(b=>{
+  b.onclick=()=>{weekFilter=b.dataset.weekfilter;render();};
+ });
  document.querySelectorAll('[data-switchprofile]').forEach(b=>{
   b.onclick=()=>{
    captureProfileLabels();
@@ -1131,10 +1387,15 @@ function action(a,id){
 }
 
 function exportBackup(){persist();const blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});download(blob,'northstar-backup-'+today()+'.json')}
-function exportReport(){const lines=['NORTHSTAR COMMAND · BERICHT ('+db.label+')','Erstellt: '+new Date().toLocaleString('de-DE'),'','FACHAKTEN',...db.subjects.map(s=>`${s.id} | ${s.name}`),'','STUNDENPLAN',...db.timetable.map(x=>`${x.day} | ${x.period?x.period+'. Std ':''}${x.time||''} | ${subjectName(x.subject)}`),'','UNTERRICHT',...db.lessons.map(x=>`${x.id} | ${x.date} | ${subjectName(x.subject)} | ${x.topic||''} | ${x.homework||''}`),'','AUFGABEN',...db.tasks.map(x=>`${x.id} | ${x.title} | ${subjectName(x.subject)} | ${x.status} | ${x.due||''}`),'','LERNLABOR',...db.learning.map(x=>`${x.id} | ${x.topic} | ${subjectName(x.subject)} | ${x.status}`),'','PRÜFUNGEN',...db.exams.map(x=>`${x.id} | ${x.title} | ${subjectName(x.subject)} | ${x.date||''}`)];download(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),'northstar-bericht-'+today()+'.txt')}
+function exportReport(){const lines=['NORTHSTAR COMMAND · BERICHT ('+db.label+')','Erstellt: '+new Date().toLocaleString('de-DE'),'Fokuszeit: '+(Number(db.focusMinutes)||0)+' Min.','','FACHAKTEN',...db.subjects.map(s=>`${s.id} | ${s.name}`),'','STUNDENPLAN',...db.timetable.map(x=>`${x.day} | ${x.period?x.period+'. Std ':''}${x.time||''} | ${subjectName(x.subject)}`),'','UNTERRICHT',...db.lessons.map(x=>`${x.id} | ${x.date} | ${subjectName(x.subject)} | ${x.topic||''} | ${x.homework||''}`),'','AUFGABEN',...db.tasks.map(x=>`${x.id} | ${x.title} | ${subjectName(x.subject)} | ${x.status} | ${x.due||''}`),'','LERNLABOR',...db.learning.map(x=>`${x.id} | ${x.topic} | ${subjectName(x.subject)} | ${x.status}`),'','PRÜFUNGEN',...db.exams.map(x=>`${x.id} | ${x.title} | ${subjectName(x.subject)} | ${x.date||''}`)];download(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),'northstar-bericht-'+today()+'.txt')}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1200)}
 function importBackup(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=='object')throw Error();if(x.profiles&&(x.profiles.p1||x.profiles.p2)){if(confirm('Backup mit beiden Profilen importieren und aktuelle Daten ersetzen?')){store={activeProfile:x.activeProfile==='p2'?'p2':'p1',profiles:{p1:normalizeProfile(x.profiles.p1,'Profil 1 · Schule',true),p2:normalizeProfile(x.profiles.p2,'Profil 2 · Bereich 2',false)}};db=currentProfileData();persist();render();alert('Backup erfolgreich importiert.')}}else if(Array.isArray(x.subjects)&&Array.isArray(x.tasks)&&Array.isArray(x.lessons)){if(confirm('Backup ins aktive Profil importieren?')){store.profiles[store.activeProfile]=normalizeProfile(x,db.label,store.activeProfile==='p1');db=currentProfileData();persist();render();alert('Backup erfolgreich importiert.')}}else{throw Error()}}catch(err){alert('Datei ist kein gültiges NORTHSTAR-Backup.')}};r.readAsText(file)}
 
+document.getElementById('globalSearch').oninput=e=>runGlobalSearch(e.target.value);
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.topsearchwrap'))document.getElementById('globalSearchPop').classList.remove('show');
+});
+document.getElementById('timerBtn').onclick=openTimerModal;
 document.getElementById('pdfCloseBtn').onclick=closePdfPreview;
 document.getElementById('pdfPrintBtn').onclick=()=>window.print();
 document.getElementById('pdfDirectDownloadBtn').onclick=()=>{if(currentPdfPayload)download(buildSimplePdfBlob(currentPdfPayload.plainLines),currentPdfPayload.fileName)};
